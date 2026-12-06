@@ -1,240 +1,240 @@
-# 地图图鉴
+# Map Guide
 
-十张地图的逐一档案：玩法、按键、技术要点、素材出处。按上线日期排列。
+A dossier for each of the ten maps: how to play, which keys do what, technical highlights, and asset provenance. Ordered by date added.
 
-通用操作约定：绝大多数地图支持**左键拖拽环绕 / 滚轮缩放 / 右键平移**，触屏支持单指旋转与双指缩放。下表只列各图特有的按键。
+Common controls: most maps support **left-drag to orbit / scroll to zoom / right-drag to pan**, with one-finger rotate and two-finger pinch on touch devices. The tables below list only map-specific controls.
 
 ---
 
-## 🎄 圣诞快乐 · Merry Christmas
+## 🎄 Merry Christmas
 
-- **上线**：2026-12-04　**slug**：`merry-christmas-miss-ranran`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/merry-christmas-miss-ranran/) · [腾讯云镜像](https://merry-christmas-godfather-d5gue4af7d05465c7.webapps.tcloudbase.com/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/merry-christmas-miss-ranran)
+- **Added**: 2026-12-04　**slug**: `merry-christmas-miss-ranran`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/merry-christmas-miss-ranran/) · [Tencent Cloud mirror](https://merry-christmas-godfather-d5gue4af7d05465c7.webapps.tcloudbase.com/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/merry-christmas-miss-ranran)
 
-宇宙警备队行星观测站的圣诞夜。舷窗外是发光地球，舱内有挂满彩球的圣诞树、六个能拆的礼盒和一台一直放圣诞黑胶的唱机。
+A Christmas night aboard a space-station observation deck. A glowing Earth fills the porthole; inside are a decorated tree, six gift boxes you can open, and a record player that never stops.
 
-![圣诞舱内](https://karlmoriaty.github.io/3d-map-everywhere/media/merry-christmas-miss-ranran/cockpit.jpg)
+![Christmas cabin](https://karlmoriaty.github.io/3d-map-everywhere/media/merry-christmas-miss-ranran/cockpit.jpg)
 
-**特有按键**
+**Map-specific controls**
 
-| 按键 | 功能 |
+| Key | Action |
 | :--- | :--- |
-| `V` | 穿窗飞到舱外，360° 绕飞飞船与月球 |
-| `G` | 全舱零重力悬浮 |
-| `E` | 工程线框 + 点云透视模式 |
-| `H` | 隐藏全部 HUD（录屏模式） |
-| `C` | 蹲下 / 站起 |
-| `F` | 锁定准星 FPS 自由漫游，`Esc` 退出 |
-| `WASD` | 舱内漫游 / 深空飞行，`Shift` 加速 |
+| `V` | Fly out through the window and orbit the ship and Moon in 360° |
+| `G` | Toggle zero-gravity float for the whole cabin |
+| `E` | Engineering wireframe + point-cloud x-ray mode |
+| `H` | Hide all HUD elements (recording mode) |
+| `C` | Crouch / stand |
+| `F` | Lock the crosshair and enter free-roam FPS (`Esc` to exit) |
+| `WASD` | Cabin roaming / deep-space flight; hold `Shift` to accelerate |
 
-另有 9:16 与 16:9 两套导演演示，一键自动运镜。
+There are also two directed camera tours, one in 9:16 and one in 16:9.
 
-**技术要点**：Three.js 0.180 + SparkJS 3D 高斯泼溅 + Web Audio 实时合成。1 号礼盒是真实 Gaussian Splatting 模型（`woobles.spz`），其余 5 个是优化后的 `.glb` 潮玩。Three.js 与全部依赖**已内嵌单文件**，无 CDN。
+**Technical notes**: Three.js 0.180 + SparkJS 3D Gaussian splatting + Web Audio synthesis. Box 1 contains a real Gaussian Splatting model (`woobles.spz`); the other five contain optimised `.glb` designer toys. Three.js and all dependencies are **inlined into a single file** — no CDN.
 
-> ⚠️ 这张图曾因打包器把 `Reflector` 构造里的 `this.camera` 当成死代码删掉而启动失败，见[常见问题](FAQ)。
+> ⚠️ This map once failed to boot because the bundler removed `Reflector`'s camera property as dead code. See the [FAQ](FAQ).
 
 ---
 
-## 🏙 山城重庆 · Chongqing 8D Rain Box
+## 🏙 Chongqing 8D Rain Box
 
-- **上线**：2026-12-05　**slug**：`myhometown-chongqing`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/myhometown-chongqing/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/myhometown-chongqing)
+- **Added**: 2026-12-05　**slug**: `myhometown-chongqing`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/myhometown-chongqing/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/myhometown-chongqing)
 
-1:150 博物馆级重庆山城立体剖面。地下是穿山地铁与 1969 年防空洞老火锅，地面是青石梯坎、吊脚楼与黄色出租车，空中是李子坝单轨穿楼与长江索道。
+A 1:150 museum-grade cross-section of Chongqing. Underground: a subway through the mountain and a 1969 air-raid-shelter hotpot cave. At street level: bluestone steps, stilt houses, and yellow taxis. Overhead: the Liziba monorail through a building and the Yangtze cableway.
 
-![山城重庆](https://karlmoriaty.github.io/3d-map-everywhere/media/myhometown-chongqing/cover.jpg)
+![Chongqing diorama](https://karlmoriaty.github.io/3d-map-everywhere/media/myhometown-chongqing/cover.jpg)
 
-**特有按键**
+**Map-specific controls**
 
-| 按键 | 功能 |
+| Key | Action |
 | :--- | :--- |
-| `1` / `2` / `3` | 微缩全景 / 梯坎街景 / 地铁与地下剖面 |
-| `4` | 三层垂直拆解，投影 8 张 CAD 标注卡 |
-| `Space` | 单轨、索道、出租车、地铁同步交汇 |
-| `M` | WebAudio 程序化山城原声开关 |
+| `1` / `2` / `3` | Miniature panorama / stepped street / subway and underground section |
+| `4` | Explode the three tiers vertically and project eight CAD callout cards |
+| `Space` | Synchronised convergence of monorail, cableway, taxis, and subway |
+| `M` | Toggle the procedural WebAudio soundscape |
 
-三档气候：巴山夜雨（默认）、江城晴午、山城初雪。气候切换时雨伞、落叶、积雪、泛光会联动变化。
+Three climates: mountain rain at night (default), golden-hour sunshine, and first snow. Umbrellas, fallen leaves, snow, and bloom all respond to the switch.
 
-**技术要点**：TypeScript + Three.js 0.172 + Vite 6 + `vite-plugin-singlefile`。全部几何、Canvas2D 纹理、GLSL 着色器、PMREM 环境贴图和音效均本地程序化生成，零网络请求。`dist-wall/index.html` 是离线单文件版。
-
----
-
-## 🍥 一乐面馆 · Naruto Uzumaki House
-
-- **上线**：2026-12-05　**slug**：`narutouzumaki-house`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/narutouzumaki-house/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/narutouzumaki-house)
-
-摆在旧木推车台面上的体素微缩拉面摊。外卖摩托循环取餐、煮面篓起落、师傅抻面、竹竿吊臂挂灯笼，食客与流浪猫往来。
-
-![一乐面馆](https://karlmoriaty.github.io/3d-map-everywhere/media/narutouzumaki-house/cover.jpg)
-
-**特有操作**
-
-- 点击推车台面前方的**三个实体旋钮**：调摊位运转速度 / 昼夜循环开关 / 蒸汽强度
-- 四套天色 + 模拟夜雨（`Space`）
-- 右上角 ⌖ 重置视角；鼠标拖拽环视，闲置时自动缓慢环绕
-
-**技术要点**：Three.js r160 **内嵌**，`preview.html` 是最终单文件。全部模型、纹理、粒子由代码生成。自定义 ShaderMaterial 处理蒸汽、雨丝、涟漪、湿地面光带与暖帘摆动。
-
-**验证亮点**：`audit-ramen.cjs` 用 OBB + SAT 分离轴，覆盖 480.3 秒全周期 1921 个采样点，逐一体检测 240 个运动网格与 433 个静态障碍——**穿模 0 次、运动体互撞 0 次、越界 0 次**（见 `collision-report.json`）。
-
-> 注意：`preview.html` 是构建产物，真正的模板源是 `shell.html`；改标题要改后者。
+**Technical notes**: TypeScript + Three.js 0.172 + Vite 6 + `vite-plugin-singlefile`. All geometry, Canvas2D textures, GLSL shaders, offscreen PMREM environment maps, and audio are generated locally — zero network requests. `dist-wall/index.html` is the offline single-file build.
 
 ---
 
-## 🌸 樱花街角 · Kyoto Street
+## 🍥 Naruto Uzumaki House
 
-- **上线**：2026-12-05　**slug**：`kyoto-street`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/kyoto-street/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/kyoto-street)
+- **Added**: 2026-12-05　**slug**: `narutouzumaki-house`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/narutouzumaki-house/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/narutouzumaki-house)
 
-日式乡村车站街角微缩沙盘：单线电车与站台、24 小时便利店（整面落地玻璃，店内货架 / 冷藏柜 / 商品全部可见）、自动贩卖机、自行车置场、电线杆与三株持续落樱的樱花树。画面内**不出现文字标注、水印或控件**。
+A voxel miniature ramen stall on an old wooden pushcart. A delivery scooter loops for pickup, the noodle basket rises and falls, the chef pulls dough, a bamboo jib swings lanterns into place, and customers and a stray cat come and go.
 
-![樱花街角](https://karlmoriaty.github.io/3d-map-everywhere/media/kyoto-street/cover.jpg)
+![Ramen stall](https://karlmoriaty.github.io/3d-map-everywhere/media/narutouzumaki-house/cover.jpg)
 
-**特有按键**
+**Map-specific interaction**
 
-| 按键 | 功能 |
+- Click the **three physical knobs** on the front of the cart: stall speed / day-night cycle / steam intensity
+- Four lighting moods plus simulated night rain (`Space`)
+- The ⌖ button in the top-right resets the view; drag to look around; the camera drifts slowly when idle
+
+**Technical notes**: Three.js r160 **inlined**; `preview.html` is the final single file. All models, textures, and particles are generated in code. Custom ShaderMaterials drive steam, rain streaks, ripples, wet-ground light bands, halos, and the swaying noren curtain.
+
+**Verification highlight**: `audit-ramen.cjs` uses OBB + SAT separating-axis tests across 1,921 sample points over a 480.3-second cycle, checking 240 moving meshes against 433 static obstacles — **0 interpenetrations, 0 moving-vs-moving collisions, 0 out-of-bounds excursions** (see `collision-report.json`).
+
+> Note: `preview.html` is a build artifact. Edit the template `shell.html` instead.
+
+---
+
+## 🌸 Kyoto Street
+
+- **Added**: 2026-12-05　**slug**: `kyoto-street`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/kyoto-street/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/kyoto-street)
+
+A miniature Japanese rural station corner: a single-track tram and platform, a 24-hour convenience store with a full glass frontage (shelves, fridges, and products all visible), vending machines, bicycle parking, utility poles, and three cherry trees shedding petals. **No text labels, watermarks, or controls appear in the frame.**
+
+![Kyoto Street diorama](https://karlmoriaty.github.io/3d-map-everywhere/media/kyoto-street/cover.jpg)
+
+**Map-specific controls**
+
+| Key | Action |
 | :--- | :--- |
-| `1`–`5` | 晴 / 曇 / 雨 / 夕 / 夜 五档天气 |
-| `W` / `Shift+W` | 顺序 / 逆序循环天气 |
-| `?style=toon` | 切三渲二 + 反壳描边 + 景深/Bloom |
-| `?fps=0` | 关闭右上角帧率读数 |
-| `?weather=rain` | 指定起始天气 |
+| `1`–`5` | Clear / overcast / rain / dusk / night |
+| `W` / `Shift+W` | Cycle weather forward / backward |
+| `?style=toon` | Cel shading + inverted-hull outlines + DoF/Bloom |
+| `?fps=0` | Hide the top-right FPS readout |
+| `?weather=rain` | Set the starting weather |
 
-**技术要点**：这是整个作品集里工程化最重的一张——Three.js r186 + Vite 7 + TypeScript。**102 个资产模块文件**，一物一文件，`import.meta.glob` 静态收集后按落位总表异步装配。零外部贴图，全部 Canvas2D 程序化生成。`tools/` 下有 39 个无头验证脚本（包围盒核对、越框检测、逐资产消融、逐帧抖动、启动耗时归因、像素基线比对等）。
+**Technical notes**: This is the most heavily engineered map — Three.js r186 + Vite 7 + TypeScript. **102 asset module files**, one object per file, collected by `import.meta.glob` and assembled asynchronously. Zero external textures; all are generated with Canvas2D. `tools/` holds 39 headless verification scripts (bounding-box checks, out-of-crop detection, per-asset ablation, frame jitter, startup phase attribution, pixel-baseline comparison, and more).
 
-**实测数据**：RTX 4060 + 无头 Chrome，启动到看见成品本地 6.15 s / 公网 7.2–7.5 s；场景 20,044 Mesh，4,225 唯一几何，1,129 张贴图。详见源码内 `README.md` 的「实测」章节。
-
----
-
-## 🕍 科隆教堂 · Cologne Cathedral
-
-- **上线**：2026-12-05　**slug**：`colognecathedral-germanylegacy`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/colognecathedral-germanylegacy/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/colognecathedral-germanylegacy)
-
-按真实尺寸（1 单位 = 1 米）建模的科隆大教堂。157.3 米双塔、飞扶壁、石构细节，外围是大教堂广场台地、莱茵河水景与霍亨索伦桥。
-
-![科隆教堂](https://karlmoriaty.github.io/3d-map-everywhere/media/colognecathedral-germanylegacy/cover.jpg)
-
-**特有操作**：六组精选镜头（全景、西立面双塔、镂空塔尖、飞扶壁与南耳堂、东端唱诗班、广场仰视），点击建筑任意部位平滑聚焦。日间 / 蓝调夜景切换时，建筑投光、彩窗与广场照明联动。
-
-**技术要点**：单文件 HTML，程序化石材与金属材质 + 世界空间三向盒式 UV 映射。夜景参考真实 *Licht Kunst Licht* 灯光理念，2700K 暖金擦墙洗光。Three.js 0.170 及后处理链**已内嵌**，无 CDN。
+**Measured figures**: RTX 4060 + headless Chrome — time to first visible frame is 6.15 s locally and 7.2–7.5 s over the public network. The scene has 20,044 meshes, 4,225 unique geometries, and 1,129 textures. See the map's README for the full measurements.
 
 ---
 
-## ⛪ 奇迹再现 · Great Miracle
+## 🕍 Cologne Cathedral
 
-- **上线**：2026-12-05　**slug**：`great-miracle`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/great-miracle/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/great-miracle)
+- **Added**: 2026-12-05　**slug**: `colognecathedral-germanylegacy`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/colognecathedral-germanylegacy/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/colognecathedral-germanylegacy)
 
-以巴塞罗那圣家堂为原型的程序化建筑。默认蓝调夜景，可沿 1882—2026 年时间线看主要构件逐层生长，也能切到含 18 座塔楼的规划全貌。
+Cologne Cathedral modelled at true scale (1 unit = 1 metre): the 157.3 m twin spires, flying buttresses, and Gothic stone detail, surrounded by the cathedral plaza, the Rhine waterfront, and the Hohenzollern Bridge.
 
-![奇迹再现](https://karlmoriaty.github.io/3d-map-everywhere/media/great-miracle/cover.jpg)
+![Cologne Cathedral](https://karlmoriaty.github.io/3d-map-everywhere/media/colognecathedral-germanylegacy/cover.jpg)
 
-**特有按键**
+**Map-specific interaction**: Six curated camera presets (full panorama, west façade and twin spires, openwork spire, flying buttresses and south transept, east choir, plaza looking up). Click any part of the cathedral to focus smoothly. Day and blue-hour night change the architectural uplighting, stained glass, and plaza lamps together.
 
-| 按键 | 功能 |
+**Technical notes**: Single-file HTML with procedural stone and metal materials plus world-space triplanar box UV mapping. The night scene follows the real *Licht Kunst Licht* concept with layered 2700 K wall-grazing light. Three.js 0.170 and the post-processing chain are **inlined** — no CDN.
+
+---
+
+## ⛪ Great Miracle
+
+- **Added**: 2026-12-05　**slug**: `great-miracle`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/great-miracle/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/great-miracle)
+
+A procedural model of the Sagrada Família. It opens in blue-hour night; you can follow the main elements growing along an 1882–2026 timeline or inspect the full plan with all 18 towers.
+
+![Great Miracle](https://karlmoriaty.github.io/3d-map-everywhere/media/great-miracle/cover.jpg)
+
+**Map-specific controls**
+
+| Key | Action |
 | :--- | :--- |
-| `Space` | 播放 / 暂停建造历程 |
-| `D` / `N` | 日间 / 蓝调夜景 |
-| `O` / `R` | 自动环绕 / 恢复全景 |
+| `Space` | Play / pause the construction sequence |
+| `D` / `N` | Daylight / blue hour |
+| `O` / `R` | Auto-orbit / reset to panorama |
 
-选中时间线后可用方向键逐年调整。触屏支持单指旋转与双指缩放。
+With the timeline focused, arrow keys step year by year. Touch supports one-finger rotation and two-finger zoom and pan.
 
-**技术要点**：单文件 HTML，Three.js 0.170 + OrbitControls + BufferGeometryUtils 内嵌。时间线按公开里程碑组织，阶段之间的生长为示意性插值。"2026" 指耶稣塔外部落成，不代表全堂竣工。
+**Technical notes**: Single-file HTML with Three.js 0.170, OrbitControls, and BufferGeometryUtils inlined. The timeline follows published milestones with indicative interpolation between stages. "2026" refers to the external completion of the Jesus Tower, not the whole basilica.
 
 ---
 
-## 🍜 木叶祭典 · Konoha Night Festival
+## 🍜 Konoha Night Festival
 
-- **上线**：2026-12-01　**slug**：`konoha-night-festival`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/konoha-night-festival/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/konoha-night-festival)
+- **Added**: 2026-12-01　**slug**: `konoha-night-festival`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/konoha-night-festival/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/konoha-night-festival)
 
-入夜后的忍者村。火影岩俯瞰村子，主街挂满红灯笼，一乐拉面的暖光从门帘透出，樱花树下的秋千还在轻晃。
+The Hidden Leaf Village after dark. Hokage Rock watches over the streets, red lanterns line the main road, warm light spills from Ichiraku's noren curtain, and a swing still moves under the cherry trees.
 
-![木叶夜景](https://karlmoriaty.github.io/3d-map-everywhere/media/konoha-night-festival/panorama.webp)
+![Konoha at night](https://karlmoriaty.github.io/3d-map-everywhere/media/konoha-night-festival/panorama.webp)
 
-**特有按键**
+**Map-specific controls**
 
-| 按键 | 功能 |
+| Key | Action |
 | :--- | :--- |
-| `M` | 赏景模式 ⇄ 第三人称漫步 |
-| `WASD` / `Shift` / `Space` | 漫步移动 / 疾跑 / 跳跃 |
-| `H` / `R` | 隐藏界面 / 重播开场运镜 |
+| `M` | Sightseeing mode ⇄ third-person walking |
+| `WASD` / `Shift` / `Space` | Walk / sprint / jump |
+| `H` / `R` | Hide UI / replay the opening camera move |
 
-四个机位：一乐、大门、夜樱、全景。灯笼、招牌、祭典摊位都是实体，会挡路。
+Four viewpoints: Ichiraku, the village gate, night cherry blossoms, and panorama. Lanterns, signs, and festival stalls are solid and can block your path.
 
-**技术要点**：Three.js + Draco 压缩模型 + Blender 烘焙光照。主角运行模型含待机、步行、疾跑、跳跃四段动画。部分地面 / 建筑 / 树皮基础纹理来自 Poly Haven（CC0），详见[素材与许可](Assets-Licensing)。
+**Technical notes**: Three.js + Draco-compressed models + Blender-baked lighting. The hero run model ships with idle, walk, run, and jump animations. Some base textures for ground, buildings, and bark come from Poly Haven (CC0) — see [Assets & Licensing](Assets-Licensing).
 
 ---
 
-## 🌃 赛博朋克 · Future Dream Street
+## 🌃 Neon After Hours
 
-- **上线**：2026-12-05　**slug**：`futuredream-street`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/futuredream-street/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/futuredream-street)
+- **Added**: 2026-12-05　**slug**: `futuredream-street`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/futuredream-street/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/futuredream-street)
 
-三维赛博雨夜街区氛围图：霓虹招牌在雨幕里发光，湿滑路面映出斑驳倒影，雨丝斜落，远处雾气弥漫。
+A 3D cyberpunk rain-night street: neon signs glowing through the rain, broken reflections on wet asphalt, slanting raindrops, and fog in the distance.
 
-![雨港霓虹夜](https://karlmoriaty.github.io/3d-map-everywhere/media/futuredream-street/cover.jpg)
+![Neon rain-night street](https://karlmoriaty.github.io/3d-map-everywhere/media/futuredream-street/cover.jpg)
 
-**特有操作**
+**Map-specific interaction**
 
-| 操作 | 功能 |
+| Action | Function |
 | :--- | :--- |
-| 鼠标移动 | 轻微镜头视差 |
-| `Space` / 暂停按钮 | 暂停或继续动画 |
-| `F` / 全屏按钮 | 切换全屏 |
-| `H` | 显示 / 隐藏界面 |
-| 保存按钮 | 导出不含 UI 的 PNG |
+| Mouse move | Slight camera parallax |
+| `Space` / pause button | Pause or resume the animation |
+| `F` / fullscreen button | Toggle fullscreen |
+| `H` | Show / hide the UI |
+| Save button | Export a PNG without UI elements |
 
-**技术要点**：**唯一不用 Three.js 的一张**——原生 WebGL 2，单文件，无 CDN、无外部模型 / 图片 / 字体 / 音频。几何、材质、贴图、可见字形全部程序化生成。平面反射、积水分区、雨滴涟漪、距离雾、泛光、边缘平滑都手写。动画上限 60 fps，暂停与后台状态停止连续调度。
+**Technical notes**: The **only map that does not use Three.js** — pure WebGL 2, a single file with no CDN and no external models, images, fonts, or audio. Geometry, materials, textures, and even visible glyphs are generated in code. Planar reflections, puddle zones, raindrop ripples, distance fog, bloom, and edge smoothing are all hand-written. Animation is capped at 60 fps, and continuous scheduling stops when paused or in the background.
 
 ---
 
-## 🫧 海底世界 · Atlantis Resort
+## 🫧 Atlantis Resort
 
-- **上线**：2026-11-27　**slug**：`atlantis-resort`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/atlantis-resort/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/atlantis-resort)
+- **Added**: 2026-11-27　**slug**: `atlantis-resort`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/atlantis-resort/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/atlantis-resort)
 
-三座玻璃穹顶浮在海底的彩色小镇，穹顶间由金色拱廊连通。钟楼、暖黄吊灯、窗台花盆，水母从头顶漂过，鲸鱼在远处掠过礁石。
+Three glass domes on the seabed form a colourful town linked by golden arcades. A clock tower, warm pendant lamps, flower boxes on windowsills; jellyfish drift overhead and a whale passes beyond the reef.
 
-![海底世界](https://karlmoriaty.github.io/3d-map-everywhere/media/atlantis-resort/panorama.png)
+![Atlantis Resort](https://karlmoriaty.github.io/3d-map-everywhere/media/atlantis-resort/panorama.png)
 
-**特有按键**
+**Map-specific controls**
 
-| 按键 | 功能 |
+| Key | Action |
 | :--- | :--- |
-| `1`–`5` | 五个机位切换 |
-| `WASD` / 方向键 | 第一或第三人称行走 |
-| `Shift` / `Space` | 奔跑 / 跳跃 |
-| `E` | 靠近店门与摩托时互动 |
-| `H` | 界面显隐 |
+| `1`–`5` | Switch between five camera views |
+| `WASD` / arrows | Walk in first or third person |
+| `Shift` / `Space` | Run / jump |
+| `E` | Interact near shop doors and the motorcycle |
+| `H` | Toggle the UI |
 
-五个机位：隧道、穹顶全景、海面鲸影等。可以骑冒泡摩托车、进冰淇淋店、去贝壳邮局寄明信片。
+The five views include the glass tunnel, dome panorama, and whale over the reef. You can ride a bubble motorcycle, visit the ice-cream parlour, and send a postcard from the shell post office.
 
-**技术要点**：Three.js + three-mesh-bvh + Draco 解码器。水面着色器、烘焙光照、可漫游第三人称角色。主角、海马、摩托、小丑鱼以 GPT 生成图片为基础经 codex 生成 3D 模型，运行动画含 Mixamo 数据。
-
----
-
-## 🏮 三坊七巷 · Ordinary Alley
-
-- **上线**：2026-12-05　**slug**：`ordinary-alley`
-- [试玩](https://karlmoriaty.github.io/3d-map-everywhere/play/ordinary-alley/) · [源码](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/ordinary-alley)
-
-基于真实 OpenStreetMap 街巷与建筑轮廓的福州三坊七巷三维导览。白墙瓦顶、窗棂山墙与树木为风格化建模，**不是摄影全景，也不是测绘级实景**。
-
-![三坊七巷](https://karlmoriaty.github.io/3d-map-everywhere/media/ordinary-alley/cover.jpg)
-
-**特有操作**
-
-- 左键拖拽旋转、右键平移、滚轮缩放；触屏单指旋转 + 双指缩放
-- 点击景点标签或左侧目录，镜头平滑飞过去并展开介绍
-- 按名称 / 街巷 / 地址 / 介绍搜索；按名人故居 / 文化古迹 / 街巷筛选
-- 3D / 俯视切换、朝北、标签显隐、日夜切换
-- 内置五站空中漫游，可暂停、继续、手动跳站
-
-**技术要点**：Three.js 0.180 + Vite 6 + TypeScript。901 个建筑轮廓、107 段道路、294 个庭院内孔来自保存的 OSM 快照；20 个导览地点各带来源与精度标识。近似坐标标注"位置示意"，地图数据 © OpenStreetMap contributors（ODbL）。20 张实景照片来自 Wikimedia Commons（CC BY-SA），详见[素材与许可](Assets-Licensing)。
+**Technical notes**: Three.js + three-mesh-bvh + Draco decoder. Water shaders, baked lighting, and a walkable third-person character. The protagonist, seahorse, motorcycle, and clownfish are based on GPT-generated images turned into 3D models via codex; the run animation includes Mixamo data.
 
 ---
 
-**返回**：[Wiki 首页](Home)
+## 🏮 Ordinary Alley
+
+- **Added**: 2026-12-05　**slug**: `ordinary-alley`
+- [Play](https://karlmoriaty.github.io/3d-map-everywhere/play/ordinary-alley/) · [Source](https://github.com/karlmoriaty/3d-map-everywhere/tree/main/maps/ordinary-alley)
+
+An interactive 3D guide to Fuzhou's Three Lanes and Seven Alleys, built on real OpenStreetMap street and building footprints. White walls, tiled roofs, window tracery, and trees are stylised models — **not photographic panoramas and not survey-grade reconstructions**.
+
+![Ordinary Alley](https://karlmoriaty.github.io/3d-map-everywhere/media/ordinary-alley/cover.jpg)
+
+**Map-specific interaction**
+
+- Left-drag to rotate, right-drag to pan, scroll to zoom; touch supports one-finger rotate and two-finger pinch
+- Click a place label or an entry in the left index to fly there and open its description
+- Search by name, lane, address, or description text; filter by former residence, cultural site, or lane
+- 3D / top-down view, face north, toggle labels, day/night switch
+- A five-stop aerial tour with pause, resume, and manual skip
+
+**Technical notes**: Three.js 0.180 + Vite 6 + TypeScript. 901 building footprints, 107 road segments, and 294 courtyard holes come from a saved OSM snapshot; 20 guide locations each carry sources and accuracy flags. Approximate coordinates are marked "indicative position". Map data © OpenStreetMap contributors (ODbL). Twenty real photographs come from Wikimedia Commons (CC BY-SA) — see [Assets & Licensing](Assets-Licensing).
+
+---
+
+**Back to**: [Wiki Home](Home)

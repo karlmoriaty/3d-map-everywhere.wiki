@@ -1,85 +1,85 @@
-# 常见问题
+# FAQ
 
-## 需要什么浏览器？
+## What browser do I need?
 
-支持 **WebGL 2** 的现代浏览器（Chrome / Edge 推荐，开启硬件加速）。十张图都已实测 WebGL 2 可用。
+Any modern browser with **WebGL 2** (Chrome or Edge recommended, with hardware acceleration enabled). All ten maps have been tested with WebGL 2 available.
 
-> "圣诞舱启动失败，请使用支持 WebGL 2 的浏览器并刷新"这句提示是**兜底文案**，并不一定是浏览器问题。`run()` 里任何异常都会显示它。该问题曾在 2026-12-06 真实出现，原因是打包器删掉了 `Reflector` 的相机属性，不是浏览器不支持。已修复。
+> "Christmas cabin failed to start. Please use a WebGL 2 capable browser and refresh." is a **catch-all message**, not necessarily a browser problem. Any exception inside `run()` produces it. It really happened on 2026-12-06, caused by the bundler removing `Reflector`'s camera property — not by browser support. Fixed.
 
-## 能离线打开吗？
+## Can I open them offline?
 
-分两类：
+Two groups:
 
-- **单文件型**：科隆教堂、奇迹再现、赛博朋克、一乐面馆 —— 双击 HTML 即可，完全离线。其中赛博朋克是纯原生 WebGL 2，无任何外部资源；两个教堂和一乐面馆把 Three.js 内嵌了。
-- **多文件型**：其余六张 —— 需通过 HTTP 服务打开（ES 模块和相对资源的限制），但资源都在本地，不联网也能跑。CI 构建的站点有 CDN，但页面本身无外部请求。
+- **Single-file maps**: Cologne Cathedral, Great Miracle, Neon After Hours, Naruto Uzumaki House — double-click the HTML; fully offline. Neon After Hours is pure WebGL 2 with no external resources; the other three embed Three.js.
+- **Multi-file maps**: the remaining six — need an HTTP server (ES modules and relative assets), but all resources are local and no internet connection is required. The CI-built site has a CDN, but the pages make no external requests.
 
-## 国内访问慢怎么办？
+## Why is the main site slow in mainland China?
 
-- 主站 GitHub Pages 在国内偶有波动
-- 圣诞快乐有[腾讯云镜像](https://merry-christmas-godfather-d5gue4af7d05465c7.webapps.tcloudbase.com/)
-- 所有地图都可以本地构建后自行托管，零后端零数据库
+- GitHub Pages can be intermittent there.
+- Merry Christmas has a [Tencent Cloud mirror](https://merry-christmas-godfather-d5gue4af7d05465c7.webapps.tcloudbase.com/).
+- Every map can be built locally and self-hosted — no backend, no database.
 
-## 为什么有的图加载好几秒？
+## Why does one map take several seconds to load?
 
-樱花街角的公开实测：公网暖机中位 **7.2–7.5 s**（800×500），本地 **6.15 s**（1600×900）。原因是：
+Kyoto Street's published measurements: warm-frame median **7.2–7.5 s** over the public network (800×500), **6.15 s** locally (1600×900). Causes:
 
-- `import.meta.glob` 把资产切成约 100 个 lazy chunk，公网要上百次往返
-- 首次加载有 shader / 磁盘缓存预热，冷启动首轮可读到 9.5–12 s
+- `import.meta.glob` splits assets into about 100 lazy chunks, meaning hundreds of round trips over the public network.
+- The first load warms shader and disk caches; cold starts can read 9.5–12 s.
 
-优化措施：启动即并发预热 chunk、装配期三个提交层批处理（形状原型归一 + 静止件合并 + 摆动件合并），把唯一几何从 10,432 压到 4,225。
+Mitigations: concurrent chunk pre-warming at startup and three submission-layer batches (shape canonicalisation + static merging + sway merging), reducing unique geometry from 10,432 to 4,225.
 
-## 移动端能用吗？
+## Do they work on mobile?
 
-大部分支持触屏单指旋转、双指缩放。但体验因图而异：
+Most support one-finger rotate and two-finger zoom. Experience varies:
 
-- 樱花街角、奇迹再现、山城重庆、三坊七巷明确支持触控
-- 圣诞快乐、赛博朋克偏桌面交互，手机可看但操作有限
-- 地图普遍会按屏幕尺寸降低贴图分辨率与采样数
+- Kyoto Street, Great Miracle, Chongqing 8D Rain Box, and Ordinary Alley explicitly support touch
+- Merry Christmas and Neon After Hours are desktop-oriented; viewable but awkward on a phone
+- Maps generally lower texture resolution and sample counts on small screens
 
-## 为什么某张图的字体看起来不一样？
+## Why does one map use different fonts?
 
-为了消除 Google Fonts 依赖，奇迹再现改用系统字体栈：
+To eliminate the Google Fonts dependency, Great Miracle uses a system font stack:
 
 ```css
 --serif: 'Cormorant Garamond', 'Songti SC', 'STSong', 'SimSun', 'Times New Roman', serif;
 --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
 ```
 
-macOS 用宋体 / 苹方，Windows 用中易宋体 / 雅黑，视觉接近但不完全一致。
+macOS uses Songti / PingFang, Windows uses SimSun / Microsoft YaHei. Visually close, not identical.
 
-## 跨 chunk 的 tree-shaking 会毁掉库代码吗？
+## Can cross-chunk tree-shaking destroy library code?
 
-**会，而且真的发生过。**
+**Yes — it actually happened.**
 
-2026-12-06 圣诞快乐线上启动失败：`deck.camera` 是 undefined。排查发现 CI 把 Three.js 拆成独立 chunk 后，Rollup 的跨 chunk 副作用分析看不到本页对 `Reflector` 实例属性的读取，把构造函数里的 `this.camera = new PerspectiveCamera()` 当成死代码删了。
+On 2026-12-06 Merry Christmas failed to boot: `deck.camera` was undefined. When Three.js moved into its own chunk, Rollup's cross-chunk side-effect analysis could not see reads of `Reflector` instance properties from the page, so it deleted `this.camera = new PerspectiveCamera()` from the constructor as dead code.
 
-**判定方法**：比对本地与线上产物的 chunk 结构。若库代码被拆到另一 chunk、且线上行为异常，优先怀疑这类误删。
+**How to detect it**: compare local and production chunk layouts. If library code moved to a different chunk and production misbehaves, suspect this first.
 
-**处理方式**：圣诞快乐关闭了 `manualChunks`，全部打成一个 3.5 MB chunk。代价是失去 Three.js 的独立缓存，但正确性优先。
+**How it was fixed**: Merry Christmas disables `manualChunks` and ships a single 3.5 MB chunk, trading independent Three.js caching for correctness.
 
-**兜底**：代码里也加了 `if (!deck.camera) deck.camera = new T.PerspectiveCamera()`。注意这只救得了这一行——`Reflector` 内部的 `const virtualCamera = this.camera` 是构造时捕获的闭包变量，兜底改不到它。
+**A fallback was also added**: `if (!deck.camera) deck.camera = new T.PerspectiveCamera()`. Note that this only saves that one line — `Reflector`'s internal `const virtualCamera = this.camera` is a closure captured at construction time and cannot be patched afterwards.
 
-## 怎么确认"零外部依赖"是真的？
+## How do I verify "zero external dependencies" really?
 
-三条都要查：
+Check all three:
 
-1. **源码 grep**：`importmap`、`@import`、`new URL()`、`https://`，不能只查 `src=`
-2. **产物检查**：构建后的 HTML/CSS 里没有外部资源 URL
-3. **运行时抓包**：无头浏览器监听 `Network.requestWillBeSent`，确认只有本站域名
+1. **Source grep**: `importmap`, `@import`, `new URL()`, `https://` — grepping `src=` alone is not enough.
+2. **Artifact inspection**: built HTML/CSS contains no external resource URLs.
+3. **Runtime capture**: headless browser listening for `Network.requestWillBeSent`, confirming only the site's own domain.
 
-⚠️ 抓包时**必须加 `--disable-extensions`**。浏览器扩展（如 Edge 内置的某些功能）会发起自己的请求，容易被误判成页面请求。
+⚠️ Always pass `--disable-extensions` when capturing. Browser extensions (including built-in Edge features) issue their own requests, which are easily mistaken for page traffic.
 
-## 改了东西但页面没变？
+## I changed something but the page didn't change
 
-按顺序排查：
+Check in order:
 
-1. 产物 hash 是否变了？没变 → 构建没读上新代码（本机可能是 safe-delete 中断了构建）
-2. CI 是否 success？看 Actions 日志
-3. CDN 缓存 `max-age=600`，加 `?cb=<timestamp>` 破缓存
-4. 软刷新不够，试 `Ctrl + Shift + R`
+1. Did the artifact hash change? If not, the build did not pick up new code (on Windows, a safe-delete failure may have aborted the build).
+2. Did CI succeed? Read the Actions log.
+3. GitHub Pages sends `Cache-Control: max-age=600`; bust with `?cb=<timestamp>`.
+4. A soft refresh is not enough — try `Ctrl + Shift + R`.
 
-## 个人主页的卡片为什么不更新？
+## Why isn't my profile card updating?
 
-那不是动态数据，是静态 SVG，需要 workflow 重新生成。详见[部署与发布](Deployment)。
+Those cards are not live data but static SVGs that need the generator workflow re-run. See [Deployment](Deployment).
 
-**返回**：[Wiki 首页](Home) · [技术架构](Architecture)
+**Back to**: [Wiki Home](Home) · [Architecture](Architecture)

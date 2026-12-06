@@ -1,23 +1,23 @@
-# 开发指南
+# Development
 
-## 环境要求
+## Requirements
 
-- **Node.js 22.12+**（CI 固定 22；樱花街角用 Vite 7 需要较新版本）
-- npm 随 Node 安装即可
-- 无需 Rust、无需全局构建工具
+- **Node.js 22.12+** (CI pins 22; Kyoto Street's Vite 7 needs a recent version)
+- npm comes with Node
+- No Rust, no global build tools
 
-## 常用命令
+## Common commands
 
-仓库根目录：
+From the repository root:
 
 ```bash
-npm ci          # 装根依赖
-npm run dev     # 构建 + 启动预览（地址由终端打印）
-npm run build   # 全量构建，输出到 dist/
-npm run preview # 只启动预览
+npm ci          # install root dependencies
+npm run dev     # build + start the preview (address printed in the terminal)
+npm run build   # full build, output to dist/
+npm run preview # preview only
 ```
 
-单独开发某张地图：
+Develop a single map:
 
 ```bash
 cd maps/atlantis-resort
@@ -25,47 +25,47 @@ npm install
 npm run dev
 ```
 
-每张地图都是独立项目，有自己的 `package.json`。部分地图（科隆教堂、奇迹再现、赛博朋克）是纯单文件，双击 `index.html` 即可打开，不需要构建。
+Every map is an independent project with its own `package.json`. Some maps (Cologne Cathedral, Great Miracle, Neon After Hours) are pure single files — double-click `index.html`, no build needed.
 
-## 各地图的构建特点
+## Per-map build behaviour
 
-| 地图 | `npm run build` 产出 | 备注 |
+| Map | `npm run build` output | Notes |
 | :--- | :--- | :--- |
-| 山城重庆 | `dist/index.html` + `dist-wall/index.html` | 后者是离线单文件 |
-| 一乐面馆 | `preview.html`（单文件） | 由 `shell.html` + `core.ts` 等打包生成 |
-| 樱花街角 | `dist/`（Vite） | 默认不压缩，发布用 `npx vite build --minify` |
-| 科隆 / 奇迹 / 赛博朋克 | 无构建步骤 | 源码即产物 |
+| Chongqing 8D Rain Box | `dist/index.html` + `dist-wall/index.html` | The latter is the offline single file |
+| Naruto Uzumaki House | `preview.html` (single file) | Built from `shell.html` + `core.ts` and friends |
+| Kyoto Street | `dist/` (Vite) | Unminified by default; publish with `npx vite build --minify` |
+| Cologne / Great Miracle / Neon After Hours | no build step | Source is the artifact |
 
-> 一乐面馆的 `preview.html` 是**构建产物**，不要直接改它；改标题等模板内容要改 `shell.html`。
+> Naruto's `preview.html` is a **build artifact** — do not edit it directly. Template changes belong in `shell.html`.
 
-## 验证工具
+## Verification tools
 
-作品集里有几套针对特定地图的深度验证工具，可作为写新地图时的参考。
+Several maps ship deep verification harnesses worth reading when writing a new one.
 
-**一乐面馆 · 碰撞审计**
+**Naruto Uzumaki House — collision audit**
 
 ```bash
 cd maps/narutouzumaki-house
 node audit-ramen.cjs
 ```
 
-OBB + SAT 分离轴，覆盖 480.3 秒全周期 1921 个采样点，检查 240 个运动网格与 433 个静态障碍的穿模、互撞、越界。结果写进 `collision-report.json`。
+OBB + SAT separating-axis tests over a 480.3-second cycle (1,921 sample points), checking 240 moving meshes against 433 static obstacles for interpenetration, mutual collision, and out-of-bounds. Results go to `collision-report.json`.
 
-**樱花街角 · 39 个无头脚本**（`tools/`）
+**Kyoto Street — 39 headless scripts** (`tools/`)
 
 ```bash
-npm run check            # 逐模块 import + build()，校验导出契约与几何有限性
-npm run check:boot       # 无头启动：built、加载层摘除、无 pageerror
-node tools/shoot.mjs --views=hero,store,interior   # 固定机位实拍
-node tools/perf.mjs      # 8 秒真实拖拽，测交互帧率与 draw calls
-node tools/flicker.mjs   # 逐帧亮度差，判定有无频闪
-node tools/weather-check.mjs  # 真按键逐档切天气并断言状态
-node tools/img-diff.mjs  # 与固定基线逐像素比对
+npm run check            # import + build every module; verify export contracts and finite geometry
+npm run check:boot       # headless boot: built, loading layer removed, no pageerror
+node tools/shoot.mjs --views=hero,store,interior   # fixed-camera captures
+node tools/perf.mjs      # 8 s of real dragging; interactive fps and draw calls
+node tools/flicker.mjs   # frame-to-frame luminance difference; flicker verdict
+node tools/weather-check.mjs  # press real keys through every weather state and assert
+node tools/img-diff.mjs  # pixel comparison against a fixed baseline
 ```
 
-`npm run check` 跑在 Node（`HAS_DOM === false`），不执行任何 canvas 代码——浏览器里的 `ReferenceError` 可能让资产静默消失而检查全绿。所以还需要 `check:placed` 对账落位表与场景实际资产。
+`npm run check` runs in Node (`HAS_DOM === false`) and executes no canvas code, so a `ReferenceError` in the browser can silently remove an asset while every check stays green. That is why `check:placed` reconciles the placement table against actual scene assets.
 
-**圣诞快乐 · 本地运行**
+**Merry Christmas — local run**
 
 ```bash
 cd maps/merry-christmas-miss-ranran
@@ -73,32 +73,32 @@ npm run dev     # http://127.0.0.1:5173
 npm run build
 ```
 
-## 加一张新地图
+## Adding a map
 
-1. 在 `maps/` 下建英文小写目录（只用小写字母、数字、连字符）
-2. 放入可构建的网页源码与运行素材
-3. 目录内放 `package.json` 和 `map.json`；`npm run build` 必须输出 `dist/index.html`，并用**相对资源路径**（`base: './'`）
-4. 封面与场景图放 `images/`，文件名符合 `^[a-z0-9-]+\.(png|jpe?g|webp)$`
-5. 根目录 `npm run build`，首页目录、章节、试玩路径自动产生
+1. Create a lowercase directory under `maps/` (letters, digits, hyphens only).
+2. Add buildable web source and runtime assets.
+3. Add `package.json` and `map.json`; `npm run build` must produce `dist/index.html` using **relative asset paths** (`base: './'`).
+4. Put cover and scene images in `images/`, with filenames matching `^[a-z0-9-]+\.(png|jpe?g|webp)$`.
+5. Run `npm run build` at the root — the gallery, chapters, and play path are generated automatically.
 
-`map.json` 字段契约见[技术架构](Architecture)。
+The `map.json` field contract lives in [Architecture](Architecture).
 
-## 跨平台注意事项
+## Cross-platform notes
 
-**Windows + 本机 safe-delete**：`npm run build` 收尾可能报 `node-safe-delete-shim` trash 失败（exit=1），此时 `dist` 可能保留旧内容。处理办法：
+**Windows and safe-delete**: `npm run build` may fail at cleanup with a `node-safe-delete-shim` trash error (exit 1), leaving a stale `dist`. Work around it:
 
-- 先停掉占用 4173 端口的 preview 服务（Windows 锁目录会导致 `EPERM: rename dist`）
-- 把 `maps/*/dist` 和 `.portfolio-build-*` 挪进临时目录，再重新构建
-- CI 在 Ubuntu 上跑，不受此问题影响
+- Stop any preview service holding port 4173 (Windows locks the directory, causing `EPERM: rename dist`).
+- Move `maps/*/dist` and `.portfolio-build-*` into a temp folder, then rebuild.
+- CI runs on Ubuntu and is unaffected.
 
-**FAT32 盘**：根目录构建脚本故意不用 `npm --workspace`（该文件系统无法建符号链接），而是逐目录执行 `npm run build`。
+**FAT32 drives**: the root build script deliberately avoids `npm --workspace` because that filesystem cannot create symlinks; it runs `npm run build` inside each map instead.
 
-**大小写不敏感的文件系统**：Windows 上改目录大小写要两步（先改成临时名，再改成目标名），直接 `Move-Item` 会报"参数错误"。
+**Case-insensitive filesystems**: renaming a directory's case on Windows takes two steps (rename to a temporary name, then to the target); a direct `Move-Item` fails with "parameter error".
 
-## 调试建议
+## Debugging advice
 
-- **验证"零外部依赖"**：无头浏览器必须加 `--disable-extensions`，否则扩展请求会被误判成页面请求。同时要检查 `importmap`、`@import`、`new URL()`，不能只 grep `src=`。
-- **本地能跑线上崩**：优先比对两边构建产物的 chunk 结构。chunk 不同说明打包器行为有差异，见[常见问题](FAQ)。
-- **CDN 缓存**：GitHub Pages `Cache-Control: max-age=600`。改完页面拿旧内容，先加查询参数破缓存或等 10 分钟，再怀疑代码。
+- **Verifying "zero external dependencies"**: headless browsers must use `--disable-extensions`, or extension traffic is mistaken for page traffic. Inspect `importmap`, `@import`, and `new URL()` too — grepping `src=` alone is not enough.
+- **Works locally, breaks online**: compare local and production chunk layouts. Different chunk layouts mean different bundler behaviour; see the [FAQ](FAQ).
+- **CDN cache**: GitHub Pages sends `Cache-Control: max-age=600`. If you see stale content, bust it with a query string or wait ten minutes before suspecting the code.
 
-**返回**：[Wiki 首页](Home) · [技术架构](Architecture) · [部署与发布](Deployment)
+**Back to**: [Wiki Home](Home) · [Architecture](Architecture) · [Deployment](Deployment)

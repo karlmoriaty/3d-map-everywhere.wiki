@@ -1,105 +1,105 @@
-# 技术架构
+# Architecture
 
-## 构建流水线
+## Build pipeline
 
-根脚本 `scripts/build.mjs` 把十个独立项目收拢成一个静态站点。流程：
+The root script `scripts/build.mjs` collects ten independent projects into one static site:
 
-1. **扫描** `maps/` 下所有合法 slug 目录（正则 `^[a-z0-9]+(?:-[a-z0-9]+)*$`）
-2. **读取并校验** 每个 `map.json`：必填字段、日期格式、views 数组、图片文件名、图片实际存在
-3. **构建每张地图**：在该地图目录内执行 `npm run build`（直接在目录内跑，不依赖 `npm --workspace`，因为 FAT32 盘无法建立 workspace 符号链接）
-4. **分装**：地图构建产物 → `dist/play/<slug>/`；声明的封面与场景图 → `dist/media/<slug>/`
-5. **渲染首页**：`site/index.html` 模板 + `renderGallery()` 注入章节目录 → `dist/index.html`
-6. **原子发布**：先 rename 旧 `dist` 到备份，再 rename 新产物到 `dist`；失败则回滚
+1. **Scan** every valid slug directory under `maps/` (regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`).
+2. **Read and validate** each `map.json`: required fields, date format, views array, image filenames, and actual image existence.
+3. **Build each map** by running `npm run build` **inside its own directory**. It deliberately does not use `npm --workspace`, because FAT32 drives cannot create workspace symlinks.
+4. **Stage the output**: map build → `dist/play/<slug>/`; declared cover and scene images → `dist/media/<slug>/`.
+5. **Render the gallery**: `site/index.html` template + `renderGallery()` inject the chapter list → `dist/index.html`.
+6. **Publish atomically**: rename the old `dist` to a backup, rename the new output into place, and roll back on failure.
 
-产物结构：
+Output structure:
 
 ```
 dist/
-├── index.html            作品集首页（章节目录由 map.json 生成）
+├── index.html            gallery home (chapters generated from map.json)
 ├── play/
-│   ├── atlantis-resort/  每张地图的构建产物
+│   ├── atlantis-resort/  each map's build output
 │   └── ...
 ├── media/
-│   ├── atlantis-resort/  该图声明的封面与场景图
+│   ├── atlantis-resort/  that map's declared cover and scene images
 │   └── ...
 ├── LICENSE.txt
-└── assets/               首页自身资源
+└── assets/               gallery's own assets
 ```
 
-## map.json 契约
+## map.json contract
 
-每张地图必须提供。字段与校验规则：
+Every map must provide one. Fields and validation rules:
 
-| 字段 | 类型 | 说明 |
+| Field | Type | Meaning |
 | :--- | :--- | :--- |
-| `title` | string | 英文名，如 `Atlantis Resort` |
-| `name` | string | 中文短名，如 `海底世界` |
-| `summary` | string | 一句话简介 |
-| `added` | `YYYY-MM-DD` | 上线日期，决定首页展示顺序（升序） |
-| `cover` | string | 封面图文件名，必须是本地 `png/jpg/webp` |
-| `views` | array | 至少一张；每项含 `label` / `file` / `alt` |
+| `title` | string | English name, e.g. `Atlantis Resort` |
+| `name` | string | Short display name in Chinese (required by the manifest contract) |
+| `summary` | string | One-line description |
+| `added` | `YYYY-MM-DD` | Date added; determines gallery order (ascending) |
+| `cover` | string | Cover filename, must be a local `png/jpg/webp` |
+| `views` | array | At least one; each has `label` / `file` / `alt` |
 
-校验失败会直接抛错并中止构建。完整示例见源码 `maps/atlantis-resort/map.json`。
+Validation failures throw and abort the build. See `maps/atlantis-resort/map.json` in the source for a complete example.
 
-**文件名约束**：`cover` 与 `views[].file` 必须匹配 `^[a-z0-9-]+\.(png|jpe?g|webp)$`，且文件真实存在于 `images/`。相对路径不允许。
+**Filename rules**: `cover` and `views[].file` must match `^[a-z0-9-]+\.(png|jpe?g|webp)$` and the files must exist under `images/`. Relative paths are not allowed.
 
-## 依赖矩阵
+## Dependency matrix
 
-| 地图 | 构建依赖 | 说明 |
+| Map | Build dependencies | Notes |
 | :--- | :--- | :--- |
-| 樱花街角 | three, vite | TS 源码，102 个资产模块 |
-| 山城重庆 | three, typescript, vite, vite-plugin-singlefile | 离线单文件 |
-| 一乐面馆 | *无 package.json 依赖* | Node 内置模块打包，`three-r160.min.js` 是仓库内文件 |
-| 圣诞快乐 | three, spark, gltf-transform, meshoptimizer, sharp, playwright-core, vite | 依赖最多 |
-| 海底世界 | three, three-mesh-bvh, vite | |
-| 木叶祭典 | three, vite | |
-| 三坊七巷 | three, vite | |
-| 科隆教堂 / 奇迹再现 / 赛博朋克 | *无* | 单文件 HTML，Three.js 已内嵌 |
+| Kyoto Street | three, vite | TS source, 102 asset modules |
+| Chongqing 8D Rain Box | three, typescript, vite, vite-plugin-singlefile | Offline single file |
+| Naruto Uzumaki House | *no package dependencies* | Node built-ins; `three-r160.min.js` is a repo file |
+| Merry Christmas | three, spark, gltf-transform, meshoptimizer, sharp, playwright-core, vite | Most dependencies |
+| Atlantis Resort | three, three-mesh-bvh, vite | |
+| Konoha Night Festival | three, vite | |
+| Ordinary Alley | three, vite | |
+| Cologne / Great Miracle / Neon After Hours | *none* | Single-file HTML, Three.js inlined |
 
-CI（`pages.yml`）只对三个地图显式 `npm install`：`kyoto-street`、`ordinary-alley`、`myhometown-chongqing`。其余依赖由各自 `npm run build` 或根 `npm ci` 覆盖。
+CI (`pages.yml`) explicitly runs `npm install` for only three maps: `kyoto-street`, `ordinary-alley`, and `myhometown-chongqing`. Other dependencies come from their own `npm run build` or the root `npm ci`.
 
-## 渲染技术分类
+## Rendering families
 
-**Three.js 系（9 张）**
+**Three.js based (9)**
 
-- 标准 WebGL 渲染器：海底世界、木叶祭典、樱花街角、科隆教堂、奇迹再现、一乐面馆、三坊七巷
-- 高斯泼溅：圣诞快乐（SparkJS，`woobles.spz`）
-- 单文件内嵌：科隆教堂、奇迹再现、一乐面馆
+- Standard WebGLRenderer: Atlantis Resort, Konoha Night Festival, Kyoto Street, Cologne Cathedral, Great Miracle, Naruto Uzumaki House, Ordinary Alley
+- Gaussian splatting: Merry Christmas (SparkJS, `woobles.spz`)
+- Inlined single file: Cologne Cathedral, Great Miracle, Naruto Uzumaki House
 
-**原生 WebGL 2（1 张）**
+**Raw WebGL 2 (1)**
 
-- 赛博朋克：不依赖任何库，几何 / 贴图 / 字形 / 音效全部代码生成。单 HTML 离线可用。
+- Neon After Hours: no library at all; geometry, textures, glyphs, and audio generated in code. Runs offline from a single HTML file.
 
-**后处理**：UnrealBloom（圣诞、科隆）、自定义 toon 内核（樱花街角）、反射探针（圣诞的甲板反射）。
+**Post-processing**: UnrealBloom (Merry Christmas, Cologne), a custom toon core (Kyoto Street), deck reflections (Merry Christmas).
 
-## 程序化生成策略
+## Procedural generation strategy
 
-作品集尽量减少外部素材，手段包括：
+The portfolio minimises external assets through:
 
-- **Canvas2D 贴图**：樱花街角全部纹理、山城重庆路面与石材
-- **GLSL 着色器**：雨滴涟漪、湿润路面、水波、霓虹倒影
-- **Web Audio 合成**：圣诞快乐交互音效、山城重庆雨声与五声音阶旋律（零音频文件）
-- **代码建模**：一乐面馆体素、赛博朋克街景、科隆石材细节
+- **Canvas2D textures**: all of Kyoto Street's textures; Chongqing's paving and stone
+- **GLSL shaders**: raindrop ripples, wet surfaces, water, neon reflections
+- **Web Audio synthesis**: Merry Christmas interaction sounds; Chongqing's rain and pentatonic melody (zero audio files)
+- **Code modelling**: Naruto's voxels, Neon After Hours' street, Cologne's stone detail
 
-真实素材仅用于：高斯泼溅模型、Draco 压缩角色、OSM 地理数据、Wikimedia 实景照片。来源与许可见[素材与许可](Assets-Licensing)。
+Real assets are limited to: Gaussian splat models, Draco-compressed characters, OSM geodata, and Wikimedia photographs. See [Assets & Licensing](Assets-Licensing).
 
-## 零外部依赖约束
+## Zero-external-dependency constraint
 
-2026-12-06 完成全量核验：十张地图**均无外部资源请求**。
+Verified on 2026-12-06: all ten maps make **zero external requests**.
 
-| 类别 | 状态 |
+| Category | Status |
 | :--- | :--- |
 | jsDelivr / unpkg / CDN | 0 |
-| Google Fonts | 0（改用系统字体栈） |
-| 在线地图瓦片 | 0（OSM 数据随站点打包） |
-| 外部图片 / 音频 | 0（全部本地化或程序化） |
+| Google Fonts | 0 (system font stacks instead) |
+| Online map tiles | 0 (OSM data shipped with the site) |
+| External images / audio | 0 (local or procedural) |
 
-两个单文件教堂曾依赖 CDN，现已把 Three.js 及所需 addons 打成 IIFE 内嵌。详见[常见问题](FAQ)的相关条目。
+The two single-file cathedrals used to depend on a CDN; Three.js and the required addons are now bundled into an IIFE and inlined. See the [FAQ](FAQ).
 
-## 已知工程取舍
+## Known engineering trade-offs
 
-**跨 chunk 的 tree-shaking 陷阱**：Webpack/Rollup 在模块拆到独立 chunk 后，副作用分析看不到其他 chunk 对实例属性的读取，可能删掉库构造函数里的赋值。圣诞快乐因此把 `manualChunks` 关掉，全部打成一个 3.5 MB chunk。详见[常见问题](FAQ)。
+**Cross-chunk tree-shaking**: when a library lands in a separate chunk, Rollup's side-effect analysis cannot see reads of instance properties from another chunk and may delete assignments in the library's constructor. Merry Christmas therefore disables `manualChunks` and ships one 3.5 MB chunk. See the [FAQ](FAQ).
 
-**FAT32 与 workspace**：构建脚本刻意不在根目录用 `npm --workspace`，而在每个地图目录内直接 `npm run build`，以兼容无法建符号链接的文件系统。
+**FAT32 and workspaces**: the root build script intentionally avoids `npm --workspace` and runs `npm run build` per directory for compatibility with filesystems that cannot create symlinks.
 
-**返回**：[Wiki 首页](Home) · [地图图鉴](Map-Guide) · [开发指南](Development)
+**Back to**: [Wiki Home](Home) · [Map Guide](Map-Guide) · [Development](Development)
