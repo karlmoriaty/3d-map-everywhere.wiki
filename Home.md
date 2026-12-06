@@ -12,6 +12,8 @@ Ten walkable 3D scenes that run directly in the browser. Click a link and you're
 
 | Page | What it covers |
 | :--- | :--- |
+| **[Live Site](Live-Site)** | **Jump to the portfolio gallery** |
+| **[Documentation Site](Documentation-Site)** | **Jump to the VitePress documentation** |
 | [Map Guide](Map-Guide) | All ten maps: controls, techniques, and asset provenance |
 | [Architecture](Architecture) | Build pipeline, `map.json` contract, dependency matrix, rendering families |
 | [Development](Development) | Local setup, commands, verification tools, cross-platform notes |
